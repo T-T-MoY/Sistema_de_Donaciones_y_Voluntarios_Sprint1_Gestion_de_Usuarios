@@ -65,35 +65,35 @@ const Navbar = ({ abierto, onCerrar, colapsado, onAlternarColapsado }: NavbarPro
             name: 'Campañas y Actividades',
             icon: 'M11 5.882V19.24a1.76 1.76 0 01-3.417.592l-2.147-6.15M18 13a3 3 0 100-6M5.436 13.683A4.001 4.001 0 017 6h1.832c4.1 0 7.625-1.234 9.168-3v14c-1.543-1.766-5.067-3-9.168-3H7a3.988 3.988 0 01-1.564-.317z',
             roles: ['Administrador', 'Coordinador', 'Voluntario', 'Beneficiario', 'Donante', 'Empleado', 'Cliente', 'Usuario'],
-            enDesarrollo: false,
+            enDesarrollo: true,
         },
         {
             path: '/donaciones',
             name: 'Donaciones',
             icon: 'M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z',
             roles: ['Administrador', 'Voluntario', 'Beneficiario', 'Donante', 'Usuario'],
-            enDesarrollo: false,
+            enDesarrollo: true,
         },
         {
             path: '/voluntarios',
             name: 'Voluntarios',
             icon: 'M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z',
             roles: ['Administrador', 'Coordinador', 'Voluntario', 'Empleado'],
-            enDesarrollo: false,
+            enDesarrollo: true,
         },
         {
             path: '/beneficios',
             name: 'Beneficios y Ayuda',
             icon: 'M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4',
             roles: ['Administrador', 'Beneficiario', 'Donante', 'Coordinador', 'Voluntario', 'Empleado', 'Cliente', 'Usuario'],
-            enDesarrollo: false,
+            enDesarrollo: true,
         },
         {
             path: '/reportes',
             name: 'Reportes y Notificaciones',
             icon: 'M9 17v-2m3 2v-4m3 4v-6m2 10H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z',
             roles: ['Administrador', 'Coordinador', 'Donante', 'Voluntario', 'Beneficiario'],
-            enDesarrollo: false,
+            enDesarrollo: true,
         },
     ];
 
@@ -214,17 +214,28 @@ const Navbar = ({ abierto, onCerrar, colapsado, onAlternarColapsado }: NavbarPro
                                             transition-[padding,gap] duration-300 ease-out-soft
                                             ${colapsado ? 'md:gap-0 md:px-[16px]' : ''}`}
                                         aria-disabled="true"
-                                        title={colapsado ? `${item.name} — módulo en desarrollo` : 'Módulo en desarrollo'}
+                                        title={colapsado ? `${item.name} — módulo bloqueado` : 'Módulo bloqueado (próximamente)'}
                                     >
                                         <svg className="h-[18px] w-[18px] shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                                             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.8} d={item.icon} />
                                         </svg>
                                         <span className={`min-w-0 flex-1 ${textoColapsable('max-w-[11rem]')}`}>{item.name}</span>
-                                        <span
-                                            className={`ml-auto h-1.5 w-1.5 shrink-0 rounded-full bg-text-subtle/40 dark:bg-cream/20
+                                        <svg
+                                            className={`ml-auto h-3.5 w-3.5 shrink-0 text-text-subtle/60 dark:text-cream/30
                                                 transition-[width,opacity] duration-300 ease-out-soft
                                                 ${colapsado ? 'md:w-0 md:opacity-0' : ''}`}
-                                        />
+                                            fill="none"
+                                            viewBox="0 0 24 24"
+                                            stroke="currentColor"
+                                            aria-hidden="true"
+                                        >
+                                            <path
+                                                strokeLinecap="round"
+                                                strokeLinejoin="round"
+                                                strokeWidth={2}
+                                                d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"
+                                            />
+                                        </svg>
                                     </span>
                                 ) : (
                                     <NavLink
