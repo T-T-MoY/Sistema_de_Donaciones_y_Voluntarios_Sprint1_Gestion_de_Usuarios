@@ -3,7 +3,6 @@ import { Link, useNavigate, useLocation } from 'react-router-dom';
 import { useAuth } from '../../context/AuthContext';
 import { useFotoPerfil } from '../../hooks/useFotoPerfil';
 import ThemeToggle from '../ui/ThemeToggle';
-import NotificacionesBell from '../notificaciones/NotificacionesBell';
 
 interface HeaderProps {
   onAbrirMenu?: () => void;
@@ -88,7 +87,6 @@ const Header = ({ onAbrirMenu }: HeaderProps) => {
           <span>Ver sitio</span>
         </Link>
 
-        <NotificacionesBell />
         <ThemeToggle />
 
         <div className="relative" ref={menuRef}>

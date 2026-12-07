@@ -22,17 +22,6 @@ import path from 'path';
 // Gestión de usuarios y autenticación
 import authRoutes from './routes/authRoutes';
 import userRoutes from './routes/userRoutes';
-import donacionRoutes from './routes/donacionRoutes';
-import campanaRoutes from './routes/campanaRoutes';
-
-// Gestión de voluntarios
-import disponibilidadRoutes from './routes/disponibilidadRoutes';
-import voluntarioSolicitudesRoutes from './routes/voluntarioSolicitudesRoutes';
-import ayudaRoutes from './routes/ayudaRoutes';
-
-// Seguimiento general del voluntariado
-import seguimientoRoutes from './seguimiento/seguimientoRoutes';
-import sprint6Routes from './routes/sprint6Routes';
 
 // ============================================================================
 // IMPORTACIÓN DE MIDDLEWARES GLOBALES
@@ -111,23 +100,6 @@ app.get('/api/health/db', async (_req: Request, res: Response) => {
 
 app.use('/api/auth', authRoutes);
 app.use('/api/usuarios', userRoutes);
-app.use('/api/donaciones', donacionRoutes);
-
-// Gestión de campañas y actividades
-app.use('/api/campanas', campanaRoutes);
-
-// Gestión de voluntarios: Mi Disponibilidad
-app.use('/api/voluntarios', disponibilidadRoutes);
-app.use('/api/voluntarios', voluntarioSolicitudesRoutes);
-
-// Iteración 5: beneficiarios y ayudas
-app.use('/api/ayudas', ayudaRoutes);
-
-// Seguimiento general del voluntariado
-app.use('/api/seguimiento', seguimientoRoutes);
-
-// Sprint 6: reportes, notificaciones, destinatarios y auditoría
-app.use('/api/sprint6', sprint6Routes);
 
 // ============================================================================
 // RUTA PRINCIPAL

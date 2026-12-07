@@ -3,8 +3,6 @@ import { useAuth } from '../context/AuthContext';
 import { useToast } from '../context/ToastContext';
 import { Link } from 'react-router-dom';
 import { usuarioApi } from '../api/usuario.api';
-import donacionApi from '../api/donacion.api';
-import { campanaApi } from '../api/campana.api';
 import ConfirmModal from '../components/ui/ConfirmModal';
 import type { SolicitudVoluntario, SolicitudBeneficiario } from '../types/usuario.types';
 
@@ -348,59 +346,6 @@ const Dashboard = () => {
         }
     }, [rolFiltro, rolesActivos]);
 
-    // Conteo real de donaciones según rol (el backend filtra: solo Admin ve total global; Donante solo ve las suyas)
-    const [totalDonacionesVisibles, setTotalDonacionesVisibles] = useState<number | null>(null);
-
-    useEffect(() => {
-        let activo = true;
-        donacionApi
-            .listar({ page: 1, limit: 1 })
-            .then((r) => {
-                if (activo) setTotalDonacionesVisibles(r.total);
-            })
-            .catch(() => {
-                if (activo) setTotalDonacionesVisibles(0);
-            });
-        return () => {
-            activo = false;
-        };
-    }, [usuario?.id_usuario, esAdmin]);
-
-    // Conteo real de campañas por estado
-    const [campanasActivasCount, setCampanasActivasCount] = useState<number | null>(null);
-    const [campanasPlanificadasCount, setCampanasPlanificadasCount] = useState<number | null>(null);
-
-    useEffect(() => {
-        let activo = true;
-        campanaApi
-            .listar({ estado: 'Activa' })
-            .then((r: { length: number }) => {
-                if (activo) setCampanasActivasCount(r.length);
-            })
-            .catch(() => {
-                if (activo) setCampanasActivasCount(0);
-            });
-        campanaApi
-            .listar({ estado: 'Planificada' })
-            .then((r: { length: number }) => {
-                if (activo) setCampanasPlanificadasCount(r.length);
-            })
-            .catch(() => {
-                if (activo) setCampanasPlanificadasCount(0);
-            });
-        return () => {
-            activo = false;
-        };
-    }, [esAdmin, esCoordinador]);
-
-    // Datos reales por indicador (cargados bajo demanda) - solo campañas por ahora
-    const indicadoresReales = useMemo(() => {
-        return {
-            campanasActivas: Number(campanasActivasCount),
-            campanasPlanificadas: Number(campanasPlanificadasCount),
-        };
-    }, [campanasActivasCount, campanasPlanificadasCount]);
-
     // KPIs unificados sin duplicados (máximo 4 tarjetas arriba)
     const kpisUnificados = useMemo<Kpi[]>(() => {
         const vistos = new Set<string>();
@@ -410,38 +355,13 @@ const Dashboard = () => {
                 const claveNormalizada = kpi.clave === 'voluntariados' ? 'convocatorias' : kpi.clave;
                 if (!vistos.has(claveNormalizada)) {
                     vistos.add(claveNormalizada);
-                    // Reemplazar valor hardcodeado por dato real si está disponible
-                    let valorReal = kpi.valor; // valor por defecto del KPIS_POR_ROL
-                    const claveLower = kpi.clave.toLowerCase();
-                    if (claveLower === 'campanas' && indicadoresReales.campanasActivas !== undefined) {
-                        // Usar campaña activa para el indicador 'campanas' en admin/usuario
-                        valorReal = esAdmin || indicadoresReales.campanasActivas !== undefined
-                            ? String(indicadoresReales.campanasActivas)
-                            : kpi.valor;
-                    } else if (kpi.clave === 'donaciones') {
-                        // Ya manejado abajo con totalDonacionesVisibles
-                        valorReal = totalDonacionesVisibles === null ? '…' : String(totalDonacionesVisibles);
-                    }
-                    if (kpi.clave === 'donaciones') {
-                        resultado.push({
-                            ...kpi,
-                            etiqueta: esAdmin ? 'Donaciones totales' : 'Mis donaciones',
-                            valor: totalDonacionesVisibles === null ? '…' : String(totalDonacionesVisibles),
-                            detalle: esAdmin ? 'Total registrado en plataforma' : 'Tus aportes personales',
-                            delta: esAdmin ? 'Global' : 'Solo tus datos',
-                        });
-                    } else {
-                        resultado.push({
-                            ...kpi,
-                            valor: valorReal,
-                        });
-                    }
+                    resultado.push(kpi);
                 }
                 if (resultado.length >= 4) return resultado;
             }
         }
         return resultado;
-    }, [rolesActivos, esAdmin, totalDonacionesVisibles, campanasActivasCount, campanasPlanificadasCount]);
+    }, [rolesActivos]);
 
     // Módulos unificados y deduplicados por clave
     const modulosVisibles = useMemo<Modulo[]>(() => {

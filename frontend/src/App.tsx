@@ -21,26 +21,10 @@ import Home from './pages/Home';
 import Login from './pages/Login';
 import Registro from './pages/Registro';
 import UsuariosPage from './pages/UsuariosPage';
-import DonacionesPage from './pages/DonacionesPage';
-import BeneficiariosAyudasPage from './pages/BeneficiariosAyudasPage';
-import CampanasPage from './pages/CampanasPage';
 import Perfil from './pages/Perfil';
 import Dashboard from './pages/Dashboard';
 import SolicitarRecuperacion from './pages/SolicitarRecuperacion';
 import ResetPassword from './pages/ResetPassword';
-
-import VoluntariosLayout from './components/voluntarios/layout/VoluntariosLayout';
-import VoluntariosIndexRedirect from './components/voluntarios/layout/VoluntariosIndexRedirect';
-import RutasPorRol from './components/guards/RutasPorRol';
-
-import SolicitudesPage from './pages/voluntarios/SolicitudesPage';
-import SeguimientoPage from './pages/voluntarios/SeguimientoPage';
-import DisponibilidadEquipoPage from './pages/voluntarios/DisponibilidadEquipoPage';
-import AsistenciaPage from './pages/voluntarios/AsistenciaPage';
-import MiDisponibilidadPage from './pages/voluntarios/MiDisponibilidadPage';
-import RecojosDisponiblesPage from './pages/voluntarios/RecojosDisponiblesPage';
-import ReportesNotificacionesPage from './pages/ReportesNotificacionesPage';
-import CampanaNotificacionPage from './pages/sprint6/CampanaNotificacionPage';
 
 
 function App() {
@@ -63,56 +47,6 @@ function App() {
           <Route element={<AppLayout />}>
             <Route path="/dashboard" element={<Dashboard />} />
             <Route path="/perfil" element={<Perfil />} />
-            <Route path="/donaciones" element={<DonacionesPage />} />
-            <Route path="/beneficios" element={<BeneficiariosAyudasPage />} />
-            <Route path="/campanas" element={<CampanasPage />} />
-            {/* Sprint 6: destino contextual de notificaciones de campaña */}
-            <Route path="/sprint6/campanas/:id" element={<CampanaNotificacionPage />} />
-
-            <Route element={<RutasPorRol roles={['Administrador', 'Admin', 'Coordinador', 'Donante', 'Voluntario', 'Beneficiario']} />}>
-              <Route path="/reportes" element={<ReportesNotificacionesPage />} />
-            </Route>
-
-            {/* SECCIÓN 5: MI DISPONIBILIDAD (Voluntario / Coordinador) */}
-            <Route element={<RutasPorRol roles={['Voluntario', 'Empleado', 'Coordinador']} />}>
-              <Route path="/mi-disponibilidad" element={<MiDisponibilidadPage />} />
-            </Route>
-
-            {/* ITERACIÓN 4: GESTIÓN DE VOLUNTARIOS */}
-            <Route path="/voluntarios" element={<VoluntariosLayout />}>
-              <Route index element={<VoluntariosIndexRedirect />} />
-              {/* Solicitudes: administrador o coordinador */}
-              <Route element={<RutasPorRol roles={['Administrador', 'Admin', 'Coordinador']} />}>
-                <Route path="solicitudes" element={<SolicitudesPage />} />
-              </Route>
-
-              {/* Seguimiento general: administrador */}
-              <Route element={<RutasPorRol roles={['Administrador', 'Admin']} />}>
-                <Route path="seguimiento" element={<SeguimientoPage />} />
-              </Route>
-
-              {/* Coordinador */}
-              <Route element={<RutasPorRol roles={['Coordinador']} />}>
-                <Route
-                  path="disponibilidad-equipo"
-                  element={<DisponibilidadEquipoPage />}
-                />
-                <Route path="asistencia" element={<AsistenciaPage />} />
-              </Route>
-
-              {/* Voluntario: aceptación y seguimiento de recojos */}
-              <Route element={<RutasPorRol roles={['Voluntario']} />}>
-                <Route path="recojos" element={<RecojosDisponiblesPage />} />
-              </Route>
-
-              {/* Voluntario / Coordinador (Sección 5) */}
-              <Route element={<RutasPorRol roles={['Voluntario', 'Empleado', 'Coordinador']} />}>
-                <Route
-                  path="mi-disponibilidad"
-                  element={<MiDisponibilidadPage />}
-                />
-              </Route>
-            </Route>
 
             {/* Solo administradores */}
             <Route element={<RutasAdmin />}>
